@@ -1,0 +1,1874 @@
+{
+  "name": "BookingAgent",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "e2cbcac6-54dc-45ce-89a3-879b4a462df0"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -64,
+        -160
+      ],
+      "id": "e4ca568b-22a7-4dd1-8611-204538b77e44",
+      "name": "MCP Server Trigger",
+      "webhookId": "e2cbcac6-54dc-45ce-89a3-879b4a462df0"
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to check available tables on the calendar.",
+        "workflowId": {
+          "__rl": true,
+          "value": "udg_pzKvHnYUstq-AcYX9",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/udg_pzKvHnYUstq-AcYX9",
+          "cachedResultName": "BookingAgent"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "partyCount",
+              "displayName": "partyCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "startDate",
+              "displayName": "startDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "endDate",
+              "displayName": "endDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "17586c56-166a-44c6-aa12-13775e3340de",
+      "name": "Call \"Check Availability\"",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        -2480,
+        432
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "partyCount",
+              "type": "number"
+            },
+            {
+              "name": "startDate"
+            },
+            {
+              "name": "endDate"
+            }
+          ]
+        }
+      },
+      "id": "9e765024-31fe-4234-a269-56053b0b1566",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -2480,
+        576
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 3,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "858925f5-7e71-477b-a04f-71a8161dc343",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.available }}",
+              "rightValue": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "409bd253-dfff-4218-a9da-992599e9da10",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -16,
+        480
+      ],
+      "typeVersion": 2.3
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 3,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ac095b11-ddaa-4ae3-8d64-262f370dd25a",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.canHandle }}",
+              "rightValue": {}
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a3ad46c9-3917-48d3-9fe7-a626f50c1a92",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -1136,
+        576
+      ],
+      "typeVersion": 2.3
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "81e87f27-d206-4b01-8b47-b30229708576",
+              "name": "Message",
+              "type": "string",
+              "value": "We can't handle that party count."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0bb91ba2-1336-4a72-b381-2aebb140e835",
+      "name": "Can't Handle Party",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -688,
+        592
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8bd8bf7f-1b66-4191-860f-f8ca3431b432",
+              "name": "Message",
+              "type": "string",
+              "value": "=Table is not available at requested time."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c901967f-8b84-4767-83ca-e59d61bec7a9",
+      "name": "Table is not available",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        208,
+        576
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edede7b3-cf44-4169-bb7c-81612f1cebfe",
+              "name": "timezone",
+              "type": "string",
+              "value": "Europe/Kyiv"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b46662ff-6f77-47e2-b493-8cd0d9cf1b03",
+      "name": "Set Timezone",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -2032,
+        576
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $('When Executed by Another Workflow').first().json;\n// Fetch from your new Supabase node\nconst tables = $('Get All Tables').all().map(i => i.json);\n\n// FIX: Use lowercase 'capacity' (Supabase format)\nconst maxCapacity = Math.max(...tables.map(t => t.capacity || 0));\n\nconst canHandle = req.partyCount <= maxCapacity;\n\nreturn [{ json: { \n  canHandle: canHandle,\n  maxCapacity: maxCapacity,\n  requestedParty: req.partyCount\n}}];"
+      },
+      "id": "ecef1594-f348-45a0-965a-18e9a05098b6",
+      "name": "Check Max Capacity",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1360,
+        576
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $('Convert Time to UTC').first().json;\nconst tables = $('Get All Tables').all().map(i => i.json);\nconst bookings = $('Get Availability').all().map(i => i.json);\n\n// FIX: Use lowercase 'table_id' from your bookings table\nconst blocked = new Set(bookings.map(b => b.table_id));\n\n// FIX: Use lowercase 'id' and 'capacity'\nconst candidates = tables\n  .filter(t => !blocked.has(t.id) && t.capacity >= req.partyCount)\n  .sort((a, b) => a.capacity - b.capacity);\n\nreturn [{ json: { \n  available: candidates.length > 0,\n  reason: candidates.length > 0 ? \"table_found\" : \"all_booked\",\n  tables: candidates\n}}];"
+      },
+      "id": "ef602a05-7614-4b92-b4bd-aa4a6e480c0d",
+      "name": "Table-Availability Selector",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -240,
+        480
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "const availabilityData = $('Table-Availability Selector').first().json;\n\nreturn [{\n  json: {\n    available: true,\n    tableIds: availabilityData.tables.map(t => t.id),\n    tableDetails: availabilityData.tables\n  }\n}];"
+      },
+      "id": "add96731-8d1e-4bf3-9046-888398c675bb",
+      "name": "Normalize Output",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        208,
+        384
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $('Validate tool payload').first().json;\nconsole.log(\"Convert Time - incoming:\", JSON.stringify(req));\n\n// We expect local JHB string: YYYY-MM-DDTHH:mm:ss\nconst rawStart = String(req.startDate).trim();\nconst rawEnd = req.endDate ? String(req.endDate).trim() : null;\n\nfunction parseLocalIsoToUtc(isoLocal) {\n  // isoLocal: \"YYYY-MM-DDTHH:mm:ss\"\n  if (isoLocal.length !== 19) throw new Error(`Bad datetime length: '${isoLocal}'`);\n  const y = Number(isoLocal.slice(0,4));\n  const m = Number(isoLocal.slice(5,7));\n  const d = Number(isoLocal.slice(8,10));\n  const hh = Number(isoLocal.slice(11,13));\n  const mm = Number(isoLocal.slice(14,16));\n  const ss = Number(isoLocal.slice(17,19));\n\n  if ([y,m,d,hh,mm,ss].some(n => Number.isNaN(n))) {\n    throw new Error(`Bad datetime numbers: '${isoLocal}'`);\n  }\n\n  // Africa/Johannesburg is UTC+02:00 (no DST)\n  // Convert local time to UTC by subtracting 2 hours.\n  const utcMs = Date.UTC(y, m - 1, d, hh - 2, mm, ss);\n  const dt = new Date(utcMs);\n\n  if (isNaN(dt.getTime())) throw new Error(`Invalid time value after conversion: '${isoLocal}'`);\n  return dt;\n}\n\nconst startUtc = parseLocalIsoToUtc(rawStart);\n\n// If no endDate, default 1.5 hours after start\nlet endUtc;\nif (rawEnd && rawEnd !== \"string\") {\n  endUtc = parseLocalIsoToUtc(rawEnd);\n} else {\n  endUtc = new Date(startUtc.getTime() + 1.5 * 60 * 60 * 1000);\n}\n\nreturn [{\n  json: {\n    partyCount: Number(req.partyCount),\n    startDate: startUtc.toISOString(),\n    endDate: endUtc.toISOString(),\n\n    // pass-throughs\n    locationId: req.locationId ?? req.locationID ?? req.location_id,\n    locationID: req.locationID ?? req.locationId ?? req.location_id,\n    name: req.name,\n    phone: req.phone,\n    notes: req.notes || \"\",\n    tableID: req.tableID,\n  }\n}];\n"
+      },
+      "id": "ac13ed65-5594-4a93-b513-a12312a72d2c",
+      "name": "Convert Time to UTC",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1808,
+        576
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "content": "### Get All Tables & Check Capacity\nWe get all tables in the restaurant and check if we can handle party size.",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "c475638c-d30e-4b69-8595-74e6dd0f746a",
+      "name": "Sticky Note17",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1616,
+        448
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Set Timezone & Calculate UTC\nSet your timezone in IANA format & see UTC calculate automatically.",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "3263c64e-a03a-4b0a-a289-eb2d7a526c04",
+      "name": "Sticky Note18",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2064,
+        448
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Check Availabilty Tool\n\n### About\nWhen caller wants to book an appointment,\nthis tool is called to check availability.\nAI agent sends captured time window and gets back\neither available tables or \"Not Available\" message.",
+        "height": 336,
+        "width": 592,
+        "color": 7
+      },
+      "id": "2ba4ea68-5501-4ae2-81be-76017d5197ab",
+      "name": "Sticky Note19",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2928,
+        400
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Branching\nIf we can't fit the party, send the appropriate message. Otherwise, continue.",
+        "height": 288,
+        "width": 592,
+        "color": 7
+      },
+      "id": "28687f0b-6cdc-4bbd-8b93-01a83cdf59f2",
+      "name": "Sticky Note20",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1152,
+        448
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Get Availability & Sort\nWe get bookings that overlap with requested time window. Then we look for tables that are available and can fit the party size.",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "796f2767-6146-40f8-a2a3-f199a0bcac84",
+      "name": "Sticky Note21",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        368
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Branching\nIf no tables available, we send appropriate message. Otherwise, return list of available tables.",
+        "height": 448,
+        "width": 464,
+        "color": 7
+      },
+      "id": "8f552392-5ab5-4fcc-9bb7-63d63f7f8200",
+      "name": "Sticky Note22",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        288
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "tables"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1600,
+        560
+      ],
+      "id": "3aea7a22-9c60-4d01-a9d8-622a63dc4466",
+      "name": "Get All Tables",
+      "credentials": {
+        "supabaseApi": {
+          "id": "D9n3AAa3I0JOYeid",
+          "name": "Supabase | Rapt"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "bookings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "start_time",
+              "condition": "lt",
+              "keyValue": "={{ $node[\"Convert Time to UTC\"].json[\"endDate\"] }}"
+            },
+            {
+              "keyName": "end_time",
+              "condition": "gt",
+              "keyValue": "={{ $node[\"Convert Time to UTC\"].json[\"startDate\"] }}"
+            },
+            {
+              "keyName": "location_id",
+              "condition": "eq",
+              "keyValue": "={{ $node[\"When Executed by Another Workflow\"].json[\"locationId\"] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        496
+      ],
+      "id": "c5c9d0d5-6b8e-4842-9ac6-4ea7ce1e7dfd",
+      "name": "Get Availability",
+      "credentials": {
+        "supabaseApi": {
+          "id": "D9n3AAa3I0JOYeid",
+          "name": "Supabase | Rapt"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to book a table on the calendar.",
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "NqxOrMSG6a4SkROF",
+          "cachedResultUrl": "/workflow/NqxOrMSG6a4SkROF",
+          "cachedResultName": "Book a Table"
+        },
+        "workflowInputs": {
+          "value": {
+            "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('name', ``, 'string') }}",
+            "notes": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('notes', ``, 'string') }}",
+            "phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('phone', ``, 'string') }}",
+            "endTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('endTime', ``, 'string') }}",
+            "tableID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('tableID', ``, 'string') }}",
+            "startTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('startTime', ``, 'string') }}"
+          },
+          "schema": [
+            {
+              "id": "startTime",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "startTime",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "endTime",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "endTime",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tableID",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "tableID",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "phone",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "notes",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "notes",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "482f6102-5ae3-4028-9af5-fa1980115bb1",
+      "name": "Call \"Book Table\"",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        -2112,
+        1008
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {},
+      "id": "061a2f66-f005-4cea-947b-931dcadaf11e",
+      "name": "Replace with SMS node",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -624,
+        1120
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $('When Executed by Another Workflow').first().json;\nconst timezoneInput = $input.first().json.timezone;\n\n// Determine current Kyiv UTC offset (handles DST automatically)\nconst testDate = new Date();\nconst NewTime = new Date(testDate.toLocaleString('en-US', { timeZone: timezoneInput }));\nconst utcTime = new Date(testDate.toLocaleString('en-US', { timeZone: 'UTC' }));\nconst offsetHours = (NewTime - utcTime) / (1000 * 60 * 60);\nconst offsetStr = `+${Math.abs(offsetHours).toString().padStart(2, '0')}:00`;\n\n// Add timezone to dates and convert to UTC\nconst startUTC = new Date(req.startTime + offsetStr).toISOString();\nconst endUTC = new Date(req.endTime + offsetStr).toISOString();\n\nreturn [{\n  json: {\n    startTime: startUTC,\n    endTime: endUTC,\n    name: req.name,\n    phone: req.phone,\n    notes: req.notes,\n    tableID: req.tableID\n  }\n}];"
+      },
+      "id": "f1c65a2a-74ff-47aa-b32b-9c30c81694b9",
+      "name": "Calculate Timezone",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1616,
+        1120
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "32a318db-0d22-46d2-8156-a98a62e4b8ce",
+              "name": "startTime",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "d2236a00-a8c0-4915-8522-873c6e025fc1",
+              "name": "endTime",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "57d0ec72-f5c1-40cd-bc08-7b3f85ba68eb",
+              "name": "name",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "f1bf4bbe-2469-426a-820f-c4f93e996a03",
+              "name": "phone",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "c0ca7e39-40f4-48c5-952c-710d694fd64b",
+              "name": "tableID",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "73103ffd-3717-45e9-b379-982bd00a1592",
+              "name": "notes",
+              "type": "string",
+              "value": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "aaf363b5-63ca-4675-a019-bd02a3b58712",
+      "name": "Trigger Node",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -2064,
+        1120
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "content": "### Create a Booking & Send SMS\nBooking is created in the Airtable table. Replace the \"Do Nothing\" node with SMS node to send notification to the caller.",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "6ae86e24-2c2c-43b4-bfb9-27539dd8b5bf",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -880,
+        1008
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Set Timezone & Calculate UTC\nSet your timezone in IANA format & see UTC calculate automatically.",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "f0a2708d-98dd-49e7-9cdf-b952989ec693",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1872,
+        1008
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Book Table Tool\n\n### About\nThis tool is called to book the caller.",
+        "height": 336,
+        "width": 592,
+        "color": 7
+      },
+      "id": "ab87264c-6a23-48fb-834b-c8af609a3f1d",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2528,
+        960
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edede7b3-cf44-4169-bb7c-81612f1cebfe",
+              "name": "timezone",
+              "type": "string",
+              "value": "Europe/Kyiv"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "baeedb87-dced-4568-aed1-0cc254bc705e",
+      "name": "Set Timezone1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1840,
+        1120
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "tableId": "bookings",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "guest_id"
+            },
+            {
+              "fieldId": "table_id"
+            },
+            {
+              "fieldId": "start_time"
+            },
+            {
+              "fieldId": "end_time"
+            },
+            {
+              "fieldId": "party_count"
+            },
+            {
+              "fieldId": "notes"
+            },
+            {
+              "fieldId": "status"
+            },
+            {
+              "fieldId": "location_id"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -832,
+        1120
+      ],
+      "id": "94830b1b-aa10-4051-bcd8-731937b3a1bf",
+      "name": "Create a Booking",
+      "credentials": {
+        "supabaseApi": {
+          "id": "D9n3AAa3I0JOYeid",
+          "name": "Supabase | Rapt"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "### Check Guest Exists\nSearch for guest in dbase and confirm if they exist",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "071aaed0-eb86-4c6e-a49a-5030e36caf4f",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1360,
+        1008
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "guests",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "phone_number",
+              "condition": "eq"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1312,
+        1120
+      ],
+      "id": "ba0a1772-e531-4f7d-8ee4-aa3591c594f1",
+      "name": "Search Guest",
+      "credentials": {
+        "supabaseApi": {
+          "id": "D9n3AAa3I0JOYeid",
+          "name": "Supabase | Rapt"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "37048402-5a10-419e-a6f9-4bd4164cab85",
+              "leftValue": true,
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1104,
+        1120
+      ],
+      "id": "7c74ea57-98bd-4bb1-8324-1dca2ab17653",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $('When Executed by Another Workflow').first().json;\nconst timezoneInput = $input.first().json.timezone;\n\n// Determine current Kyiv UTC offset (handles DST automatically)\nconst testDate = new Date();\nconst NewTime = new Date(testDate.toLocaleString('en-US', { timeZone: timezoneInput }));\nconst utcTime = new Date(testDate.toLocaleString('en-US', { timeZone: 'UTC' }));\nconst offsetHours = (NewTime - utcTime) / (1000 * 60 * 60);\nconst offsetStr = `+${Math.abs(offsetHours).toString().padStart(2, '0')}:00`;\n\n// Add timezone to dates and convert to UTC\nconst startUTC = new Date(req.startTime + offsetStr).toISOString();\nconst endUTC = new Date(req.endTime + offsetStr).toISOString();\n\nreturn [{\n  json: {\n    startTime: startUTC,\n    endTime: endUTC,\n    name: req.name,\n    phone: req.phone,\n    notes: req.notes,\n    tableID: req.tableID\n  }\n}];"
+      },
+      "id": "d91967bc-a613-4f25-a800-541be19f5e21",
+      "name": "Calculate Timezone1",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1024,
+        1648
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "32a318db-0d22-46d2-8156-a98a62e4b8ce",
+              "name": "startTime",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "d2236a00-a8c0-4915-8522-873c6e025fc1",
+              "name": "endTime",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "57d0ec72-f5c1-40cd-bc08-7b3f85ba68eb",
+              "name": "name",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "f1bf4bbe-2469-426a-820f-c4f93e996a03",
+              "name": "phone",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "c0ca7e39-40f4-48c5-952c-710d694fd64b",
+              "name": "tableID",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "73103ffd-3717-45e9-b379-982bd00a1592",
+              "name": "notes",
+              "type": "string",
+              "value": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "353bf684-5adc-490a-9f50-38662711b810",
+      "name": "Trigger Node1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1472,
+        1648
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "content": "### Set Timezone & Calculate UTC\nSet your timezone in IANA format & see UTC calculate automatically.",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "ab00ec98-5fd5-47f1-b0a1-951e5f1180ae",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1280,
+        1536
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Create Guest Tool\n\n### About\nThis tool is called to create a new guest",
+        "height": 336,
+        "width": 592,
+        "color": 7
+      },
+      "id": "f14158b3-474a-4efa-b220-0924760aca0b",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1936,
+        1488
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edede7b3-cf44-4169-bb7c-81612f1cebfe",
+              "name": "timezone",
+              "type": "string",
+              "value": "Europe/Kyiv"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7401c482-6fd8-4a9f-961f-a9fb3fe25de0",
+      "name": "Set Timezone2",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1248,
+        1648
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "content": "### Create New Guest\nAdd new guest to dbase",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "91539997-4a1f-49ab-9689-f09d11ec4cbe",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -768,
+        1536
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to book a table on the calendar.",
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "NqxOrMSG6a4SkROF",
+          "cachedResultUrl": "/workflow/NqxOrMSG6a4SkROF",
+          "cachedResultName": "Book a Table"
+        },
+        "workflowInputs": {
+          "value": {
+            "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('name', ``, 'string') }}",
+            "notes": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('notes', ``, 'string') }}",
+            "phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('phone', ``, 'string') }}",
+            "endTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('endTime', ``, 'string') }}",
+            "tableID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('tableID', ``, 'string') }}",
+            "startTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('startTime', ``, 'string') }}"
+          },
+          "schema": [
+            {
+              "id": "startTime",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "startTime",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "endTime",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "endTime",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tableID",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "tableID",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "phone",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "notes",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "notes",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "a213a902-6d1d-4a38-906d-f49a84cf82e8",
+      "name": "Call \"Create Guest\"",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        -1520,
+        1536
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "tableId": "guests",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "name"
+            },
+            {
+              "fieldId": "phone_number"
+            },
+            {
+              "fieldId": "email"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        1648
+      ],
+      "id": "a8f609b4-0b6e-4f0c-a4e6-87dc8c85ac18",
+      "name": "Create Guest",
+      "credentials": {
+        "supabaseApi": {
+          "id": "D9n3AAa3I0JOYeid",
+          "name": "Supabase | Rapt"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "67aca089-6955-4cd5-a41e-15a95a23cc27",
+      "name": "Replace with SMS Node",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -80,
+        2176
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $('When Executed by Another Workflow').first().json;\nconst timezoneInput = $input.first().json.timezone;\n\n// Determine current Kyiv UTC offset (handles DST automatically)\nconst testDate = new Date();\nconst NewTime = new Date(testDate.toLocaleString('en-US', { timeZone: timezoneInput }));\nconst utcTime = new Date(testDate.toLocaleString('en-US', { timeZone: 'UTC' }));\nconst offsetHours = (NewTime - utcTime) / (1000 * 60 * 60);\nconst offsetStr = `+${Math.abs(offsetHours).toString().padStart(2, '0')}:00`;\n\n// Add timezone to dates and convert to UTC\nconst startUTC = new Date(req.startDate + offsetStr).toISOString();\nconst endUTC = new Date(req.endDate + offsetStr).toISOString();\n\nreturn [{\n  json: {\n    id: req.id,           // Booking ID for update\n    startDate: startUTC,\n    endDate: endUTC,\n    name: req.name,\n    phone: req.phone,\n    notes: req.notes\n  }\n}];"
+      },
+      "id": "0d0b92f6-7712-4b2c-af96-b5bf20f4afea",
+      "name": "Convert Time to UTC1",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -496,
+        2176
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "32a318db-0d22-46d2-8156-a98a62e4b8ce",
+              "name": "startTime",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "d2236a00-a8c0-4915-8522-873c6e025fc1",
+              "name": "endTime",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "57d0ec72-f5c1-40cd-bc08-7b3f85ba68eb",
+              "name": "name",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "f1bf4bbe-2469-426a-820f-c4f93e996a03",
+              "name": "phone",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "c0ca7e39-40f4-48c5-952c-710d694fd64b",
+              "name": "id",
+              "type": "string",
+              "value": "string"
+            },
+            {
+              "id": "73103ffd-3717-45e9-b379-982bd00a1592",
+              "name": "notes",
+              "type": "string",
+              "value": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "316a25d9-889f-4b97-8a8f-812e31b4af9c",
+      "name": "Trigger Node2",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -912,
+        2176
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "content": "### Set Timezone & Calculate UTC\nSet your timezone in IANA format & see UTC calculate automatically.",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "86897d4b-ac8a-428f-8cb5-2288534c68c5",
+      "name": "Sticky Note15",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -752,
+        2048
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Update Booking Tool \n\n### About\nWhen guest wants to update his booking,\nthis tool is called.",
+        "height": 336,
+        "width": 592,
+        "color": 7
+      },
+      "id": "2e65809f-f16e-4956-804d-0c9cf9cc4ed6",
+      "name": "Sticky Note16",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1376,
+        2000
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edede7b3-cf44-4169-bb7c-81612f1cebfe",
+              "name": "timezone",
+              "type": "string",
+              "value": "Europe/Kyiv"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5c9e1167-43c1-4431-98bf-6fc42542b975",
+      "name": "Set Timezone3",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -704,
+        2176
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "content": "### Update a Booking & Send SMS\nBooking is updated in the Airtable table. Replace the \"Do Nothing\" node with SMS node to send notification to the caller.",
+        "height": 288,
+        "width": 384,
+        "color": 7
+      },
+      "id": "6574d5dd-3a5e-4bd1-a6a9-50c90c3c20ad",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -336,
+        2048
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to update an existing booking.",
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "beSbEFx6T90UQLec",
+          "cachedResultUrl": "/workflow/beSbEFx6T90UQLec",
+          "cachedResultName": "Update a Booking"
+        },
+        "workflowInputs": {
+          "value": {
+            "id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('id', ``, 'string') }}",
+            "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('name', ``, 'string') }}",
+            "notes": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('notes', ``, 'string') }}",
+            "phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('phone', ``, 'string') }}",
+            "endDate": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('endDate', ``, 'string') }}",
+            "startDate": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('startDate', ``, 'string') }}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "startDate",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "startDate",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "endDate",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "endDate",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "notes",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "notes",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "phone",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "244a60c4-9838-4fb0-9880-d67cff0ec932",
+      "name": "Call \"Update Booking\"",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        -928,
+        2016
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "bookings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "guest_id"
+            },
+            {
+              "fieldId": "table_id"
+            },
+            {
+              "fieldId": "start_time"
+            },
+            {
+              "fieldId": "end_time"
+            },
+            {
+              "fieldId": "party_count"
+            },
+            {
+              "fieldId": "notes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        2176
+      ],
+      "id": "5b60f010-a2a1-4c16-87aa-15dd689d605f",
+      "name": "Update a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "D9n3AAa3I0JOYeid",
+          "name": "Supabase | Rapt"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1bf4bbe-2469-426a-820f-c4f93e996a03",
+              "name": "id",
+              "type": "string",
+              "value": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b6186a0c-e9c8-4ab7-b4c0-0beb2133bacd",
+      "name": "Trigger Node3",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        240,
+        1648
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "content": "## Cancel Booking Tool\n\n### About\nWhen guest wants to cancel his booking, this tool is called.",
+        "height": 336,
+        "width": 592,
+        "color": 7
+      },
+      "id": "4e6c235c-c56a-4546-8175-50c6b4227f88",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -240,
+        1488
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Cancel the Booking\nSupabase node changes the booking status to cancelled using the booking ID.",
+        "height": 288,
+        "width": 224,
+        "color": 7
+      },
+      "id": "de521d03-b632-4394-adef-64f78b52720f",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        1536
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to cancel an existing booking.",
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "OpN5ZqKz0I9vF68B",
+          "cachedResultUrl": "/workflow/OpN5ZqKz0I9vF68B",
+          "cachedResultName": "Delete Booking"
+        },
+        "workflowInputs": {
+          "value": {
+            "id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('id', ``, 'string') }}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "id"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "efd18710-d037-4c33-9d99-cafbab375cff",
+      "name": "Call \"Delete Booking\"",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        224,
+        1504
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "bookings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "Cancelled"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        448,
+        1648
+      ],
+      "id": "2b64789b-b072-4f8f-984a-6a4328be1d44",
+      "name": "Change Status to Cancelled",
+      "credentials": {
+        "supabaseApi": {
+          "id": "D9n3AAa3I0JOYeid",
+          "name": "Supabase | Rapt"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let req = $json;\n\nconsole.log(\"Validate tool payload - raw incoming:\", JSON.stringify(req));\n\n// If MCP sent everything as a JSON string inside `input`, unpack it.\nif (\n  (req.partyCount === undefined || req.startDate === undefined) &&\n  typeof req.input === \"string\" &&\n  req.input.trim().startsWith(\"{\")\n) {\n  try {\n    const parsed = JSON.parse(req.input);\n    req = { ...req, ...parsed };\n    console.log(\"Validate tool payload - unpacked input:\", JSON.stringify(req));\n  } catch (e) {\n    throw new Error(\"Invalid tool payload: 'input' looks like JSON but could not be parsed.\");\n  }\n}\n\n// Require partyCount\nif (\n  req.partyCount === undefined ||\n  req.partyCount === null ||\n  req.partyCount === \"\" ||\n  Number.isNaN(Number(req.partyCount))\n) {\n  throw new Error(\"partyCount is missing or not a number.\");\n}\n\n// Normalize partyCount to number\nreq.partyCount = Number(req.partyCount);\n\n// Require startDate\nif (!req.startDate || req.startDate === \"string\") {\n  throw new Error(\"startDate is missing/placeholder.\");\n}\n\n// Validate startDate format without regex: YYYY-MM-DDTHH:mm:ss\nconst s = String(req.startDate).trim();\nif (s.length !== 19) {\n  throw new Error(`startDate format wrong ('${s}'). Expected YYYY-MM-DDTHH:mm:ss (19 chars).`);\n}\nif (s[4] !== \"-\" || s[7] !== \"-\" || s[10] !== \"T\" || s[13] !== \":\" || s[16] !== \":\") {\n  throw new Error(`startDate format wrong ('${s}'). Expected YYYY-MM-DDTHH:mm:ss.`);\n}\nconst year = Number(s.slice(0, 4));\nconst mon  = Number(s.slice(5, 7));\nconst day  = Number(s.slice(8,10));\nconst hour = Number(s.slice(11,13));\nconst min  = Number(s.slice(14,16));\nconst sec  = Number(s.slice(17,19));\nconst nums = [year, mon, day, hour, min, sec];\nif (nums.some(n => Number.isNaN(n))) {\n  throw new Error(`startDate format wrong ('${s}'). Contains non-numeric parts.`);\n}\nif (mon < 1 || mon > 12) throw new Error(`startDate month out of range in '${s}'.`);\nif (day < 1 || day > 31) throw new Error(`startDate day out of range in '${s}'.`);\nif (hour < 0 || hour > 23) throw new Error(`startDate hour out of range in '${s}'.`);\nif (min < 0 || min > 59) throw new Error(`startDate minute out of range in '${s}'.`);\nif (sec < 0 || sec > 59) throw new Error(`startDate second out of range in '${s}'.`);\n\n// Optional: block timezone markers\nif (s.includes(\"Z\") || s.includes(\"+\") || s.includes(\"-\") && s.length > 19) {\n  // NOTE: the '-' characters in date are expected; this check is only for extra tz suffixes\n  // so only enforce if string is longer than 19 chars\n  throw new Error(`startDate must NOT include timezone info ('${s}'). Use local time like 2026-02-02T14:00:00.`);\n}\n\n// Require endDate only if present; if present, validate similarly\nif (req.endDate && req.endDate !== \"string\") {\n  const e = String(req.endDate).trim();\n  if (e.length !== 19 || e[4] !== \"-\" || e[7] !== \"-\" || e[10] !== \"T\" || e[13] !== \":\" || e[16] !== \":\") {\n    throw new Error(`endDate format wrong ('${e}'). Expected YYYY-MM-DDTHH:mm:ss.`);\n  }\n}\n\nreturn [{ json: req }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2272,
+        576
+      ],
+      "id": "fbcbfd1c-2b69-455b-9dfa-693c760c302c",
+      "name": "Validate tool payload"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "endDate": "2025-12-19T23:00:00",
+          "startDate": "2025-12-19T16:00:00",
+          "partyCount": 5
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Validate tool payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Normalize Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Table is not available",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Get Availability",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Can't Handle Party",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Timezone": {
+      "main": [
+        [
+          {
+            "node": "Convert Time to UTC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Max Capacity": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Table-Availability Selector": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Time to UTC": {
+      "main": [
+        [
+          {
+            "node": "Get All Tables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call \"Check Availability\"": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Tables": {
+      "main": [
+        [
+          {
+            "node": "Check Max Capacity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Availability": {
+      "main": [
+        [
+          {
+            "node": "Table-Availability Selector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Timezone": {
+      "main": [
+        [
+          {
+            "node": "Search Guest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger Node": {
+      "main": [
+        [
+          {
+            "node": "Set Timezone1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Timezone1": {
+      "main": [
+        [
+          {
+            "node": "Calculate Timezone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call \"Book Table\"": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a Booking": {
+      "main": [
+        [
+          {
+            "node": "Replace with SMS node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Guest": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Create a Booking",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Guest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Timezone1": {
+      "main": [
+        [
+          {
+            "node": "Create Guest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger Node1": {
+      "main": [
+        [
+          {
+            "node": "Set Timezone2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Timezone2": {
+      "main": [
+        [
+          {
+            "node": "Calculate Timezone1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Guest": {
+      "main": [
+        []
+      ]
+    },
+    "Call \"Create Guest\"": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Time to UTC1": {
+      "main": [
+        [
+          {
+            "node": "Update a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger Node2": {
+      "main": [
+        [
+          {
+            "node": "Set Timezone3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Timezone3": {
+      "main": [
+        [
+          {
+            "node": "Convert Time to UTC1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a row": {
+      "main": [
+        [
+          {
+            "node": "Replace with SMS Node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call \"Update Booking\"": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger Node3": {
+      "main": [
+        [
+          {
+            "node": "Change Status to Cancelled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call \"Delete Booking\"": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate tool payload": {
+      "main": [
+        [
+          {
+            "node": "Set Timezone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "bd320d36-af0f-40b6-879b-a73a9c3ddde0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2a924836b5abed4374c9b28fa7b0dd180d74d157b7395f1c355057bd7d4603e9"
+  },
+  "id": "udg_pzKvHnYUstq-AcYX9",
+  "tags": []
+}
